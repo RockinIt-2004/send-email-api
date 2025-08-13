@@ -1,0 +1,21 @@
+service: send-email-api
+
+provider:
+  name: aws
+  runtime: python3.9
+  environment:
+    GMAIL_USER: ${env:GMAIL_USER}
+    GMAIL_PASS: ${env:GMAIL_PASS}
+
+plugins:
+  - serverless-offline
+
+functions:
+  sendEmail:
+    handler: handler.send_email
+    timeout: 15
+    events:
+      - http:
+          path: send-email
+          method: post
+          cors: true
