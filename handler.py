@@ -4,7 +4,6 @@ import smtplib
 from email.mime.text import MIMEText
 from dotenv import load_dotenv
 
-# Load .env when running locally
 load_dotenv()
 
 def send_email(event, context):
